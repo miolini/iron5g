@@ -1,0 +1,23 @@
+[package]
+name = "sw-nr"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+authors.workspace = true
+
+[lib]
+path = "src/lib.rs"
+
+[features]
+default = ["std"]
+std = []
+# Snapshot (de)serialization of network/radio state (docs/snapshots.md section 11). Off for the no_std firmware.
+snap = ["std", "dep:sw-core"]
+
+[dependencies]
+sw-core = { workspace = true, optional = true }
+# NTN geometry (UE-gNB RTT from the GNSS fix and the SIB19 ephemeris, docs/ntn.md 16.4); no_std, pure-Rust libm
+sw-ntn-geo = { path = "../sw-ntn-geo", default-features = false }
+
+hashbrown = "0.16"
+num-traits = { version = "0.2", default-features = false, features = ["libm"] }

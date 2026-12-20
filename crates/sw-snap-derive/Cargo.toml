@@ -1,0 +1,16 @@
+[package]
+name = "sw-snap-derive"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+authors.workspace = true
+description = "#[derive(Snap)] for snapshot serialization (docs/snapshots.md, section 11)"
+
+[lib]
+proc-macro = true
+
+[dependencies]
+# Already in Cargo.lock (used by the GUI stack); pinned exactly.
+syn = { version = "=2.0.119", default-features = false, features = ["derive", "parsing", "printing", "proc-macro", "clone-impls"] }
+quote = "=1.0.47"
+proc-macro2 = "=1.0.107"

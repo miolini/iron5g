@@ -1,0 +1,19 @@
+[package]
+name = "ntn-geo-rvbench"
+version = "0.1.0"
+edition = "2021"
+license = "MIT"
+description = "Retired-instruction cost of the UE-side NTN recomputation on RV64IMAC (soft-float), measured under QEMU -icount (R-2, docs/ntn.md 12)"
+publish = false
+
+[dependencies]
+sw-ntn-geo = { path = "..", default-features = false }
+
+[profile.release]
+opt-level = 3
+lto = "fat"
+codegen-units = 1
+panic = "abort"
+
+# Not part of the simulator workspace: a bare-metal image for `qemu-system-riscv64 -M virt`.
+[workspace]

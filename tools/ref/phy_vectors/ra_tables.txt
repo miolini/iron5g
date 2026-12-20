@@ -1,0 +1,31 @@
+bi 0 5
+bi 1 10
+bi 2 20
+bi 3 30
+bi 4 40
+bi 5 60
+bi 6 80
+bi 7 120
+bi 8 160
+bi 9 240
+bi 10 320
+bi 11 480
+bi 12 960
+bi 13 1920
+bi 14 reserved
+bi 15 reserved
+delta_long 0 0
+delta_long 1 -3
+delta_long 2 -6
+delta_long 3 0
+delta_short A1 8 3
+delta_short A2 5 3
+delta_short A3 3 3
+delta_short B1 8 3
+delta_short B2 5 3
+delta_short B3 3 3
+delta_short B4 0 3
+delta_short C0 11 3
+delta_short C2 5 3
+rnti ra 1 14 1120 8960
+rnti msgb 1 14 1120 8960 17920

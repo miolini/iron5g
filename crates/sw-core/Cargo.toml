@@ -1,0 +1,11 @@
+[package]
+name = "sw-core"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+# Pure-Rust LZ4 block codec for snapshot page stores (MIT/Apache-2.0), pinned exactly.
+lz4_flex = { version = "=0.13.1", default-features = false, features = ["std", "safe-encode", "safe-decode"] }
+# #[derive(Snap)] for plain-data network/radio state (docs/snapshots.md section 11).
+sw-snap-derive = { path = "../sw-snap-derive" }

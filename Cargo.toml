@@ -1,0 +1,13 @@
+[workspace]
+resolver = "2"
+members = ["crates/*"]
+default-members = ["crates/sw-nr"]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2021"
+authors = ["Artem Andreenko"]
+license = "MIT"
+
+[workspace.dependencies]
+sw-core = { path = "crates/sw-core" }

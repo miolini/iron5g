@@ -1,0 +1,19 @@
+[package]
+name = "sw-ntn-geo"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+authors.workspace = true
+description = "NTN geometry, orbit propagation (TS 38.101-5 Annex G), delay/Doppler, timing advance, K_offset, SIB19 step sizes and the GEO timer profile; no_std for the modem firmware"
+
+[lib]
+path = "src/lib.rs"
+
+[features]
+default = ["std"]
+# Only gates `std::error::Error` impls; the maths is identical (pure-Rust libm) with and without it.
+std = []
+
+[dependencies]
+# Pure-Rust libm, no arch intrinsics: bit-identical results on the host and in the RV64IMAC (soft-float) firmware.
+libm = { version = "0.2.16", default-features = false }
